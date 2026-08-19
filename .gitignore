@@ -1,0 +1,23 @@
+# Vivado & synthesis artifacts
+*.log
+*.jou
+*.pb
+*.str
+.Xil/
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+
+# Simulator outputs & dumps
+*.vcd
+*.vpd
+*.fsdb
+*.wlf
+work/
+transcript
+csrc/
+simv*
+ucli.key
+vc_hdrs.h
+DVEfiles/
