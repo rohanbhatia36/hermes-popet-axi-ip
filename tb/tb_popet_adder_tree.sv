@@ -26,7 +26,7 @@ module tb_popet_adder_tree;
 
         //comparison
         if (w_sigma !== exp_sigma || predict_offchip !== exp_predict) begin
-            $error("[FAIL] %s | Inputs: w0=%0d, w1=%0d, w2=%0d, w3=%0d, w4=%0d | Exp: sigma=%0d, pred=%0b | Got: sigma=%0d, pred=%0b",
+            $error("[FAIL] %s | Inputs: w0 = %0d, w1 = %0d, w2 = %0d, w3 = %0d, w4 = %0d | Exp: sigma = %0d, pred = %0b | Got: sigma = %0d, pred = %0b",
                 test_name, w0, w1, w2, w3, w4, exp_sigma, exp_predict, w_sigma, predict_offchip);
             err_count++;
         end else begin
