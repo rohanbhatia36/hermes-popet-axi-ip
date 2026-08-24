@@ -1,12 +1,18 @@
-`timescale 1ns/1ns
+`timescale 1ns/1ps
 
 module tb_popet_saturating_counter;
 
+    localparam logic signed [4:0] MAX_WEIGHT = 5'sd15;
+    localparam logic signed [4:0] MIN_WEIGHT = -5'sd16;
+
     logic signed [4:0] weight_in;
-    logic train_enable, actual_outcome;
+    logic              train_enable, actual_outcome;
     logic signed [4:0] weight_out;
 
-    popet_saturating_counter dut (
+    popet_saturating_counter #(
+        .MAX_WEIGHT(MAX_WEIGHT),
+        .MIN_WEIGHT(MIN_WEIGHT)
+    ) dut (
         .weight_in(weight_in),
         .train_enable(train_enable), .actual_outcome(actual_outcome),
         .weight_out(weight_out)
@@ -20,12 +26,12 @@ module tb_popet_saturating_counter;
         //expected values calculation
          if (train_enable) begin
             if (actual_outcome) begin
-                if (weight_in < 5'sd15) begin
+                if (weight_in < MAX_WEIGHT) begin
                     exp_weight_out = weight_in + 5'sd1;
                 end
             end
             else begin
-                if (weight_in > -5'sd16) begin
+                if (weight_in > MIN_WEIGHT) begin
                     exp_weight_out = weight_in - 5'sd1;
                 end
             end

@@ -1,12 +1,16 @@
-`timescale 1ns/1ns
+`timescale 1ns/1ps
 
 module tb_popet_adder_tree;
 
+    localparam logic signed [7:0] TAU_ACT = -8'sd18;
+    
     logic signed [4:0] w0, w1, w2, w3, w4;
     logic signed [7:0] w_sigma;
-    logic predict_offchip;
+    logic              predict_offchip;
 
-    popet_adder_tree dut (
+    popet_adder_tree #(
+        .TAU_ACT(TAU_ACT)
+    ) dut (
         .w0(w0), .w1(w1), .w2(w2), .w3(w3), .w4(w4),
         .w_sigma(w_sigma),
         .predict_offchip(predict_offchip)
@@ -20,7 +24,7 @@ module tb_popet_adder_tree;
 
         //expected values calculation
         exp_sigma = w0 + w1 + w2 + w3 + w4;
-        exp_predict = (exp_sigma > -8'sd18);
+        exp_predict = (exp_sigma > TAU_ACT);
 
         #1;
 

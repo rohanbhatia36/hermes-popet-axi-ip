@@ -1,11 +1,11 @@
-`timescale 1ns/1ns
+`timescale 1ns/1ps
 
 module popet_saturating_counter #(
     parameter logic signed [4:0] MAX_WEIGHT = 5'sd15,
     parameter logic signed [4:0] MIN_WEIGHT = -5'sd16
 ) (
-    input logic signed [4:0] weight_in,
-    input logic train_enable, actual_outcome,
+    input  logic signed [4:0] weight_in,
+    input  logic              train_enable, actual_outcome,
     output logic signed [4:0] weight_out
 );
 

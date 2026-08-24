@@ -1,11 +1,11 @@
-`timescale 1ns/1ns
+`timescale 1ns/1ps
 
 module popet_adder_tree #(
     parameter logic signed [7:0] TAU_ACT = -8'sd18 //threshold activation
 ) (
-    input logic signed [4:0] w0, w1, w2, w3, w4,
+    input  logic signed [4:0] w0, w1, w2, w3, w4,
     output logic signed [7:0] w_sigma,
-    output logic predict_offchip
+    output logic              predict_offchip
 );
     //intermediate sum vars
     logic signed [5:0] w01, w23;
